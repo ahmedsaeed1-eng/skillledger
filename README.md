@@ -4,7 +4,12 @@
 
 A local, read-only **skill catalog review CLI and optional MCP server**. Compare exactly what was supplied, keep a provenance record, and detect ambiguous names before you adopt or distribute a skill.
 
-Version 0.1.0 · Python ≥ 3.10 · MIT licensed
+[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/skillledger?style=flat-square&color=E6B94C)](https://github.com/ahmedsaeed1-eng/skillledger/stargazers)
+
+| **Register edition** | **Review desk** | **Protocol** | **Local validation** |
+|---|---|---|---|
+| ![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-18352F?style=flat-square) | ![CLI](https://img.shields.io/badge/interface-CLI-407F6B?style=flat-square) | ![MCP stdio](https://img.shields.io/badge/optional-MCP%20stdio-7466A4?style=flat-square) | ![11 tests passed locally](https://img.shields.io/badge/local%20tests-11%20passed-247A51?style=flat-square) |
+| Python ≥ 3.10 | stdin JSON / text | Official SDK | [MIT license](LICENSE) |
 
 ## A review desk, not an installer
 
