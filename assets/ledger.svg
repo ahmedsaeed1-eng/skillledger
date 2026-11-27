@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 236" role="img" aria-labelledby="title">
+ <title id="title">SkillLedger — an offline skills register</title>
+ <rect width="940" height="236" rx="12" fill="#F2EDE3"/>
+ <rect x="25" y="25" width="184" height="186" rx="4" fill="#18352F"/>
+ <path d="M65 57H164V178H65Z" stroke="#B4D6BD" stroke-width="3" fill="none"/>
+ <path d="M65 82h99M65 109h99M65 136h99M89 57v121" stroke="#B4D6BD" stroke-width="2"/>
+ <circle cx="77" cy="70" r="4" fill="#E6B94C"/>
+ <path d="M101 95h50M101 122h40M101 149h50" stroke="#E6B94C" stroke-width="4"/>
+ <text x="244" y="90" font-size="61" fill="#18352F" font-family="Georgia,serif" font-weight="bold">SkillLedger</text>
+ <path d="M246 113h650" stroke="#83988D"/>
+ <text x="246" y="144" font-size="20" fill="#244C43" font-family="system-ui,sans-serif" letter-spacing="3">THE LOCAL SKILL REGISTER</text>
+ <text x="246" y="182" fill="#45665B" font-size="16" font-family="monospace">01 REVIEW  /  02 COMPARE  /  03 INVENTORY</text>
+</svg>
