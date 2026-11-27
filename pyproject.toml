@@ -1,15 +1,22 @@
 [build-system]
-requires=["setuptools>=68"]
+requires=["setuptools>=77"]
 build-backend="setuptools.build_meta"
 
 [project]
 name="skillledger"
-version="0.1.0"
+version="0.1.1"
 description="Offline skill frontmatter review, provenance and inventory CLI/MCP"
 readme="README.md"
 requires-python=">=3.10"
-license={text="MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies=["PyYAML>=6.0,<7","pydantic>=2.7,<3"]
+
+keywords = ["agent-skills","metadata","mcp","cli"]
+
+[project.urls]
+Homepage = "https://github.com/ahmedsaeed1-eng/skillledger"
+Issues = "https://github.com/ahmedsaeed1-eng/skillledger/issues"
 
 [project.optional-dependencies]
 mcp=["mcp>=1.29,<2"]
