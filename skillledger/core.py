@@ -3,7 +3,6 @@ from __future__ import annotations
 import hashlib
 import re
 import difflib
-from typing import Any
 import yaml
 from yaml.nodes import MappingNode, ScalarNode
 from yaml.tokens import AliasToken, AnchorToken, TagToken
@@ -24,10 +23,19 @@ class Submission(BaseModel):
     source: str = Field(default="", max_length=1024)
     revision: str = Field(default="", max_length=128)
 
+    @field_validator("text", "source", "revision")
+    @classmethod
+    def valid_unicode(cls, value):
+        try:
+            value.encode("utf-8", errors="strict")
+        except UnicodeEncodeError as exc:
+            raise ValueError("Input must contain valid Unicode") from exc
+        return value
+
     @field_validator("source", "revision")
     @classmethod
     def plain(cls, value):
-        if any(ord(c) < 32 or ord(c) == 127 for c in value):
+        if any(ord(c) < 32 or 127 <= ord(c) <= 159 or c in "\u2028\u2029" for c in value):
             raise ValueError("Provenance fields must be single-line text")
         return value
 
@@ -153,7 +161,8 @@ def compare(before: Submission, after: Submission) -> dict:
     if a is not None and b is not None:
         # SequenceMatcher can become pathological on large nonrepeating texts;
         # cap line count before attempting review, report digest-only instead.
-        oldlines,newlines = a.splitlines(),b.splitlines()
+        oldlines = a.splitlines(keepends=True)
+        newlines = b.splitlines(keepends=True)
         if len(oldlines)<=2000 and len(newlines)<=2000:
             added=removed=0
             for tag,i,j,k,l in difflib.SequenceMatcher(None,oldlines,newlines,autojunk=True).get_opcodes():
@@ -164,6 +173,7 @@ def compare(before: Submission, after: Submission) -> dict:
     return {"same_content":old["sha256"]==new["sha256"],
             "body_changed":None if a is None or b is None else old["body_sha256"]!=new["body_sha256"],
             "changed_frontmatter":metadata,"changed_body_lines":counts,
+            "provenance_changed":old["provenance"]!=new["provenance"],
             "before":old,"after":new,"review_required":old["sha256"]!=new["sha256"] or not old["valid"] or not new["valid"]}
 
 
