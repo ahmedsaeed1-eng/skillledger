@@ -8,7 +8,7 @@ A local, read-only **skill catalog review CLI and optional MCP server**. Compare
 
 | **Register edition** | **Review desk** | **Protocol** | **Local validation** |
 |---|---|---|---|
-| ![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-18352F?style=flat-square) | ![CLI](https://img.shields.io/badge/interface-CLI-407F6B?style=flat-square) | ![MCP stdio](https://img.shields.io/badge/optional-MCP%20stdio-7466A4?style=flat-square) | ![11 tests passed locally](https://img.shields.io/badge/local%20tests-11%20passed-247A51?style=flat-square) |
+| ![Version 0.1.1](https://img.shields.io/badge/version-0.1.1-18352F?style=flat-square) | ![CLI](https://img.shields.io/badge/interface-CLI-407F6B?style=flat-square) | ![MCP stdio](https://img.shields.io/badge/optional-MCP%20stdio-7466A4?style=flat-square) | ![13 tests passed locally](https://img.shields.io/badge/local%20tests-13%20passed-247A51?style=flat-square) |
 | Python ≥ 3.10 | stdin JSON / text | Official SDK | [MIT license](LICENSE) |
 
 ## A review desk, not an installer
@@ -40,6 +40,8 @@ Supported fields: `name`, `description`, `license`, `compatibility`, `metadata` 
 
 Name must be 1–64 lowercase alphanumeric or hyphen characters, without leading, trailing or consecutive hyphens. Description must contain 1–1024 characters. The compatibility field is limited to 500 characters. Empty bodies and bodies over 500 lines are advisory warnings.
 
+Input text and provenance must be valid UTF-8 representable Unicode. Unicode line separators and control characters are not allowed in the single-line source and revision fields.
+
 Only a root YAML mapping of strings and optional string-to-string `metadata` is accepted. Quoted strings and block scalars are supported. Numeric or boolean values must be quoted; YAML aliases, anchors, tags, sequences, duplicate keys and nested structures beyond the permitted metadata map are rejected. No YAML object constructors are used.
 
 ## 02 / Compare revisions
@@ -57,7 +59,7 @@ An example JSON input contains exactly two submissions:
 }
 ```
 
-The report shows changed metadata fields, whether the canonical body changed, added/removed line counts, both hashes and a `review_required` decision. Canonicalization normalizes CRLF and CR line endings to LF only. Nothing is stripped or rewritten. Body line counts are omitted if either body exceeds 2,000 lines; digest comparison remains available.
+The report shows changed metadata fields, whether the canonical body changed, added/removed line counts, both hashes and a `review_required` decision. Final-newline changes are included in line comparisons; changes to caller-supplied provenance are separately indicated by `provenance_changed` and do not alter the content-review exit threshold. Canonicalization normalizes CRLF and CR line endings to LF only. Nothing is stripped or rewritten. Body line counts are omitted if either body exceeds 2,000 lines; digest comparison remains available.
 
 ## 03 / Inventory
 
