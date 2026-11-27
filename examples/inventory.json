@@ -1,0 +1,12 @@
+[
+  {
+    "text": "---\nname: release-checklist\ndescription: Prepare a software release checklist from project information supplied by the user.\nlicense: MIT\nmetadata:\n  author: docs-team\n  version: \"1.0\"\n---\n# Release checklist\n\n- Confirm the version and changelog.\n- Review test results supplied by the user.\n- List pending documentation updates.\n",
+    "source": "example catalog",
+    "revision": "v1"
+  },
+  {
+    "text": "---\nname: release-checklist\ndescription: Prepare a software release checklist from project information supplied by the user.\nlicense: MIT\nmetadata:\n  author: docs-team\n  version: \"1.1\"\n---\n# Release checklist\n\n- Confirm the version and changelog.\n- Review test results supplied by the user.\n- List pending documentation updates.\n- Include a release announcement checklist.\n",
+    "source": "example catalog",
+    "revision": "v2"
+  }
+]
