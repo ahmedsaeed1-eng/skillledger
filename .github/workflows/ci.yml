@@ -15,4 +15,5 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install ".[mcp]"
+      - run: python -m compileall -q skillledger tests
       - run: python -m unittest discover -s tests -v
