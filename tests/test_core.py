@@ -1,4 +1,5 @@
 import unittest
+from pydantic import ValidationError
 from skillledger.core import Submission,review,compare,inventory
 
 GOOD="---\nname: release-checklist\ndescription: Prepare a release checklist.\nmetadata:\n  owner: engineering\n---\n# Checklist\nReview version.\n"
@@ -58,3 +59,24 @@ class ReviewTests(unittest.TestCase):
     def test_body_not_echoed(self):
         report=review(Submission(text=GOOD+"Do not echo instruction body"))
         self.assertNotIn("Do not echo instruction body",str(report))
+
+    def test_unicode_metadata_and_provenance_changes(self):
+        for record in (
+            {"text": GOOD, "source": "first\u2028second"},
+            {"text": GOOD, "revision": "first\u0085second"},
+            {"text": GOOD + "\ud800"},
+            {"text": GOOD, "source": "\udfff"},
+        ):
+            with self.subTest(record=record), self.assertRaises(ValidationError):
+                Submission(**record)
+        old = Submission(text=GOOD, source="مستند")
+        new = Submission(text=GOOD, source="other")
+        result = compare(old, new)
+        self.assertTrue(result["provenance_changed"])
+        self.assertTrue(result["same_content"])
+        self.assertFalse(result["review_required"])
+
+    def test_trailing_newline_is_a_body_change(self):
+        result = compare(Submission(text=GOOD), Submission(text=GOOD.rstrip("\n")))
+        self.assertTrue(result["body_changed"])
+        self.assertEqual(result["changed_body_lines"], {"added": 1, "removed": 1})
