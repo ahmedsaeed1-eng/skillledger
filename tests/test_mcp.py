@@ -9,7 +9,7 @@ except ImportError:
 class ProtocolTests(unittest.IsolatedAsyncioTestCase):
     async def test_protocol(self):
         record={"text":"---\nname: documentation\ndescription: Review docs.\n---\nCheck headings.\n"}
-        async with stdio_client(StdioServerParameters(command=sys.executable,args=["-m","skillledger.server"])) as (read,write):
+        async with stdio_client(StdioServerParameters(command=sys.executable,args=["-m","skillledger","mcp"])) as (read,write):
             async with ClientSession(read,write) as session:
                 init=await session.initialize()
                 self.assertEqual(init.serverInfo.name,"SkillLedger")

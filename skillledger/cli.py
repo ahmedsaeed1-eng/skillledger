@@ -30,7 +30,18 @@ def main(argv=None):
     r.add_argument("--revision",default="")
     sub.add_parser("compare",help="Compare two submissions in a JSON object on stdin")
     sub.add_parser("inventory",help="Review a JSON array of submissions on stdin")
+    sub.add_parser("mcp",help="Start the optional local MCP stdio server")
     ns=p.parse_args(argv)
+    if ns.operation=="mcp":
+        try:
+            from .server import main as serve
+        except ModuleNotFoundError as exc:
+            if exc.name != "mcp":
+                raise
+            print("Install SkillLedger with the [mcp] extra.",file=sys.stderr)
+            return 2
+        serve()
+        return 0
     try:
         raw=sys.stdin.buffer.read(MAX_STDIN+1)
         if len(raw)>MAX_STDIN:

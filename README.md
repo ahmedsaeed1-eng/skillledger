@@ -1,10 +1,12 @@
+<!-- mcp-name: io.github.ahmedsaeed1-eng/skillledger -->
+
 ![SkillLedger - the local skill register](assets/ledger.svg)
 
 # SkillLedger
 
 A local, read-only **skill catalog review CLI and optional MCP server**. Compare exactly what was supplied, keep a provenance record, and detect ambiguous names before you adopt or distribute a skill.
 
-[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/skillledger?style=flat-square&color=E6B94C)](https://github.com/ahmedsaeed1-eng/skillledger/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/skillledger?style=flat-square&color=E6B94C)](https://github.com/ahmedsaeed1-eng/skillledger/stargazers) [![CI](https://github.com/ahmedsaeed1-eng/skillledger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ahmedsaeed1-eng/skillledger/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-087f8c?style=flat-square)](LICENSE) ![Runtime offline](https://img.shields.io/badge/runtime-offline-648577?style=flat-square)
 
 | **Register edition** | **Review desk** | **Protocol** | **Local validation** |
 |---|---|---|---|
@@ -91,6 +93,8 @@ Install the optional official MCP Python SDK dependency:
 ```sh
 python -m pip install ".[mcp]"
 ```
+
+The installed `skillledger mcp` and `skillledger-mcp` entry points both start the same server. Once version 0.1.1 is published on PyPI, the equivalent pinned launch is `uvx --from "skillledger[mcp]==0.1.1" skillledger-mcp`.
 
 Add the local stdio process to Codex:
 
