@@ -23,6 +23,7 @@ def decode(raw: str) -> Any:
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="skillledger", description="Review supplied skill documents without executing them.")
+    p.add_argument("--compact",action="store_true",help="Emit single-line JSON for CI and scripts (place before the subcommand)")
     p.add_argument("--version",action="version",version=__version__)
     sub=p.add_subparsers(dest="operation",required=True)
     r=sub.add_parser("review", help="Review one SKILL.md supplied via standard input")
@@ -46,7 +47,7 @@ def main(argv=None):
         raw=sys.stdin.buffer.read(MAX_STDIN+1)
         if len(raw)>MAX_STDIN:
             raise ReviewError("Input too large")
-        text=raw.decode("utf-8")
+        text=raw.decode("utf-8-sig")
         if ns.operation=="review":
             result=review(Submission(text=text,source=ns.source,revision=ns.revision))
             failure=not result["valid"]
@@ -62,7 +63,8 @@ def main(argv=None):
                 raise ReviewError("Expected JSON array of up to 128 submissions")
             result=inventory([Submission.model_validate(item) for item in data])
             failure=bool(result["invalid_count"] or result["name_collisions"])
-        print(json.dumps(result,ensure_ascii=True,sort_keys=True,indent=2))
+        layout = {"separators": (",", ":")} if ns.compact else {"indent": 2}
+        print(json.dumps(result,ensure_ascii=True,sort_keys=True,**layout))
         return int(failure)
     except (ValueError,ValidationError,ReviewError,RecursionError) as exc:
         # Do not echo arbitrary document text in validation exception details.

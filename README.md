@@ -133,3 +133,7 @@ Tests exercise YAML validation, unsafe YAML form rejection, line-ending normaliz
 ## Relationship to Vercel Skills
 
 SkillLedger is an independent companion to discovery and installation workflows such as [vercel-labs/skills](https://github.com/vercel-labs/skills). It neither implements registry search, installation nor updates and never executes a supplied skill. It is not endorsed by Vercel. See [third-party acknowledgments](THIRD_PARTY.md) and [MIT license](LICENSE).
+
+## Compact CLI output
+
+Use `skillledger --compact inventory < examples/inventory.json` for single-line JSON. This preserves fields and exit codes. The CLI also accepts UTF-8 input with or without a leading BOM.
