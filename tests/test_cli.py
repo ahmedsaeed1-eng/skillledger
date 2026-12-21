@@ -18,6 +18,16 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.run_cli(["compare"],json.dumps({"before":records[0],"after":records[1]})).returncode,0)
         self.assertEqual(self.run_cli(["compare"],'{"before":1,"before":2,"after":3}').returncode,2)
 
+    def test_compact_and_utf8_bom(self):
+        plain = self.run_cli(["review"], GOOD)
+        packed = self.run_cli(["--compact", "review"], "\ufeff" + GOOD)
+        self.assertEqual(packed.returncode, 0, packed.stderr)
+        self.assertEqual(len(packed.stdout.splitlines()), 1)
+        self.assertEqual(json.loads(packed.stdout), json.loads(plain.stdout))
+        collision = self.run_cli(["--compact", "inventory"], "\ufeff" + json.dumps([{"text": GOOD}] * 2))
+        self.assertEqual(collision.returncode, 1)
+        self.assertTrue(json.loads(collision.stdout)["name_collisions"])
+
     def test_bad_input(self):
         self.assertEqual(self.run_cli(["inventory"],"invalid JSON").returncode,2)
         self.assertEqual(self.run_cli(["inventory"],"{}").returncode,2)
